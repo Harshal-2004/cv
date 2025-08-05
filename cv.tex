@@ -1,217 +1,154 @@
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
-%	The MIT License (MIT)
-%
-%	Copyright (c) 2021 Jitin Nair
-%
-%	Permission is hereby granted, free of charge, to any person obtaining a copy
-%	of this software and associated documentation files (the "Software"), to deal
-%	in the Software without restriction, including without limitation the rights
-%	to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-%	copies of the Software, and to permit persons to whom the Software is
-%	furnished to do so, subject to the following conditions:
-%	
-%	THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-%	IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-%	FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-%	AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-%	LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-%	OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
-%	THE SOFTWARE.
-%	
-%
-%-----------------------------------------------------------------------------------------------------------------------------------------------%
+\documentclass[a4paper,10pt]{article}
+\fontsize{10.6pt}{12pt}\selectfont
 
-%----------------------------------------------------------------------------------------
-%	DOCUMENT DEFINITION
-%----------------------------------------------------------------------------------------
-
-% article class because we want to fully customize the page and not use a cv template
-\documentclass[a4paper,12pt]{article}
-
-%----------------------------------------------------------------------------------------
-%	FONT
-%----------------------------------------------------------------------------------------
-
-% % fontspec allows you to use TTF/OTF fonts directly
-% \usepackage{fontspec}
-% \defaultfontfeatures{Ligatures=TeX}
-
-% % modified for ShareLaTeX use
-% \setmainfont[
-% SmallCapsFont = Fontin-SmallCaps.otf,
-% BoldFont = Fontin-Bold.otf,
-% ItalicFont = Fontin-Italic.otf
-% ]
-% {Fontin.otf}
-
-%----------------------------------------------------------------------------------------
-%	PACKAGES
-%----------------------------------------------------------------------------------------
-\usepackage{url}
-\usepackage{parskip} 	
-
-%other packages for formatting
-\RequirePackage{color}
-\RequirePackage{graphicx}
-\usepackage[usenames,dvipsnames]{xcolor}
-\usepackage[scale=0.9]{geometry}
-
-%tabularx environment
-\usepackage{tabularx}
-
-%for lists within experience section
+\usepackage{latexsym}
+\usepackage[empty]{fullpage}
+\usepackage{titlesec}
+\usepackage{marvosym}
+\usepackage[usenames,dvipsnames]{color}
 \usepackage{enumitem}
-
-% centered version of 'X' col. type
-\newcolumntype{C}{>{\centering\arraybackslash}X} 
-
-%to prevent spillover of tabular into next pages
-\usepackage{supertabular}
+\usepackage[hidelinks]{hyperref}
+\usepackage{fancyhdr}
 \usepackage{tabularx}
-\newlength{\fullcollw}
-\setlength{\fullcollw}{0.47\textwidth}
-
-%custom \section
-\usepackage{titlesec}				
-\usepackage{multicol}
-\usepackage{multirow}
-
-%CV Sections inspired by: 
-%http://stefano.italians.nl/archives/26
-\titleformat{\section}{\Large\scshape\raggedright}{}{0em}{}[\titlerule]
-\titlespacing{\section}{0pt}{10pt}{10pt}
-
-%for publications
-\usepackage[style=authoryear,sorting=ynt, maxbibnames=2]{biblatex}
-
-%Setup hyperref package, and colours for links
-\usepackage[unicode, draft=false]{hyperref}
-\definecolor{linkcolour}{rgb}{0,0.2,0.6}
-\hypersetup{colorlinks,breaklinks,urlcolor=linkcolour,linkcolor=linkcolour}
-\addbibresource{citations.bib}
-\setlength\bibitemsep{1em}
-
-%for social icons
 \usepackage{fontawesome5}
+\usepackage[normalem]{ulem} % for underline
 
-%debug page outer frames
-%\usepackage{showframe}
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\renewcommand{\footrulewidth}{0pt}
 
+% Page margins
+\addtolength{\oddsidemargin}{-0.6in}
+\addtolength{\textwidth}{1.2in}
+\addtolength{\topmargin}{-.6in}
+\addtolength{\textheight}{1.2in}
 
-% job listing environments
-\newenvironment{jobshort}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    }
-    {
-    }
+% Section formatting
+\titleformat{\section}{
+  \vspace{-4pt}\scshape\raggedright\large
+}{}{0em}{}[\color{black}\titlerule \vspace{-5pt}]
 
-\newenvironment{joblong}[2]
-    {
-    \begin{tabularx}{\linewidth}{@{}l X r@{}}
-    \textbf{#1} & \hfill &  #2 \\[3.75pt]
-    \end{tabularx}
-    \begin{minipage}[t]{\linewidth}
-    \begin{itemize}[nosep,after=\strut, leftmargin=1em, itemsep=3pt,label=--]
-    }
-    {
-    \end{itemize}
-    \end{minipage}    
-    }
+\urlstyle{same}
+\setlength{\tabcolsep}{0in}
 
+\newcommand{\resumeItem}[1]{\item\small{#1 \vspace{-1pt}}}
+\newcommand{\resumeSubheading}[4]{
+  \item
+    \begin{tabular*}{0.97\textwidth}{l@{\extracolsep{\fill}}r}
+      #1 & #2 \\
+      \textit{#3} & \textit{#4} \\
+    \end{tabular*}\vspace{-5pt}
+}
+\newcommand{\resumeSubItem}[1]{\resumeItem{#1}\vspace{-4pt}}
+\newcommand{\resumeSubHeadingListStart}{\begin{itemize}[leftmargin=*]}
+\newcommand{\resumeSubHeadingListEnd}{\end{itemize}}
+\newcommand{\resumeItemListStart}{\begin{itemize}}
+\newcommand{\resumeItemListEnd}{\end{itemize}\vspace{-5pt}}
 
-
-%----------------------------------------------------------------------------------------
-%	BEGIN DOCUMENT
-%----------------------------------------------------------------------------------------
+%-----------------------
+% Start of Resume
 \begin{document}
 
-% non-numbered pages
-\pagestyle{empty} 
-
-%----------------------------------------------------------------------------------------
-%	TITLE
-%----------------------------------------------------------------------------------------
-
-% \begin{tabularx}{\linewidth}{ @{}X X@{} }
-% \huge{Your Name}\vspace{2pt} & \hfill \emoji{incoming-envelope} email@email.com \\
-% \raisebox{-0.05\height}\faGithub\ username \ | \
-% \raisebox{-0.00\height}\faLinkedin\ username \ | \ \raisebox{-0.05\height}\faGlobe \ mysite.com  & \hfill \emoji{calling} number
-% \end{tabularx}
-
-\begin{tabularx}{\linewidth}{@{} C @{}}
-\Huge{Your Name} \\[7.5pt]
-\href{https://github.com/username}{\raisebox{-0.05\height}\faGithub\ username} \ $|$ \ 
-\href{https://linkedin.com/in/username}{\raisebox{-0.05\height}\faLinkedin\ username} \ $|$ \ 
-\href{https://mysite.com}{\raisebox{-0.05\height}\faGlobe \ mysite.com} \ $|$ \ 
-\href{mailto:email@mysite.com}{\raisebox{-0.05\height}\faEnvelope \ email@mysite.com} \ $|$ \ 
-\href{tel:+000000000000}{\raisebox{-0.05\height}\faMobile \ +00.00.000.000} \\
-\end{tabularx}
-
-%----------------------------------------------------------------------------------------
-% EXPERIENCE SECTIONS
-%----------------------------------------------------------------------------------------
-
-%Interests/ Keywords/ Summary
-\section{Summary}
-This CV is automatically generated and deployed using the \href{https://github.com/jitinnair1/autoCV}{autoCV} template along with GitHub Actions such that a new version of the CV is compiled, published and ready for use when the cv.tex file is updated. For details, \href{https://github.com/jitinnair1/autoCV}{click here}.
-
-%Experience
-\section{Work Experience}
-
-\begin{jobshort}{Designation}{Jan 2021 - present}
-long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width
-\end{jobshort}
+%----------Heading----------
+\begin{center}
+    {\Huge \scshape HARSHAL SHIROLE}  \\[0.3em]
+    \faPhone\ 9922560014 \quad
+    \faEnvelope\ \href{mailto:harshalshirole14@gmail.com}{\underline{harshalshirole14@gmail.com}} \quad
+    \faLinkedin\ \href{https://www.linkedin.com/in/harshal-shirole-742824278/}{\underline{LinkedIn}} \quad
+    \faGithub\ \href{https://github.com/Harshal-2004}{\underline{github.com/Harshal-2004}}
+\end{center}
 
 
-\begin{joblong}{Designation}{Mar 2019 - Jan 2021}
-\item long long line of blah blah that will wrap when the table fills the column width
-\item again, long long line of blah blah that will wrap when the table fills the column width but this time even more long long line of blah blah. again, long long line of blah blah that will wrap when the table fills the column width but this time even more long long line of blah blah
-\end{joblong}
-  
-%Projects
-\section{Projects}
+%-----------Education-----------
+\section{\textbf{Education}}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {Bachelor of Engineering -- Information Technology (CGPA: 9.67)}{2022 -- 2026}
+    {Fr. C. Rodrigues Institute of Technology}{Vashi, Navi Mumbai}
+\resumeSubHeadingListEnd
 
-\begin{tabularx}{\linewidth}{ @{}l r@{} }
-\textbf{Some Project} & \hfill \href{https://some-link.com}{Link to Demo} \\[3.75pt]
-\multicolumn{2}{@{}X@{}}{long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width long long line of blah blah that will wrap when the table fills the column width}  \\
-\end{tabularx}
+%-----------Experience-----------
+\section{\textbf{Experience}}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\underline{\textbf{InfinityPool Finnotech -- Remote Internship}}}{June 2025 -- Present}
+    {\textbf{Software Engineering Intern -- Agentic AI Workflows}}{}
+    \resumeItemListStart
+      \resumeItem{Built \textbf{AI agents} using \textbf{Model Context Protocol (MCP)} and \textbf{LangGraph} for marketing automation and campaign simulations.}
+      \resumeItem{Leveraged \textbf{GPT-4}, LangChain Agents, and \textbf{MongoDB vector stores} to build persistent and goal-driven workflows.}
+      \resumeItem{Developed modules for \textbf{AI-driven content generation}, A/B testing simulations, and email campaign flows.}
+    \resumeItemListEnd
 
-%----------------------------------------------------------------------------------------
-%	EDUCATION
-%----------------------------------------------------------------------------------------
-\section{Education}
-\begin{tabularx}{\linewidth}{@{}l X@{}}	
-2030 - present & PhD (Subject) at \textbf{University} \hfill \normalsize (GPA: 4.0/4.0) \\
+  \resumeSubheading
+    {\underline{\textbf{Web Developer Intern -- FCRIT}}}{March 2024}
+    {Fr. C. Rodrigues Institute of Technology -- Vashi}{}
+    \resumeItemListStart
+      \resumeItem{Built and maintained an internal \textbf{Information Management System} for 1000+ students and staff using \textbf{PHP}, \textbf{MySQL}, and \textbf{JavaScript}.}
+      \resumeItem{Resolved over 50+ bugs and implemented new features based on feedback, improving user experience by \textbf{50\%}.}
+    \resumeItemListEnd
 
-2023 - 2027 & Bachelor's Degree at \textbf{College} \hfill (GPA: 4.0/4.0) \\ 
+  \resumeSubheading
+    {\underline{\textbf{Full Stack Development Intern -- MIRA Advanced Engineering}}}{Dec 2023 -- Feb 2024}
+    {Bandra, Mumbai}{}
+    \resumeItemListStart
+      \resumeItem{Collaborated with senior developers on building \textbf{Employee} and \textbf{Reservation Management Systems}.}
+      \resumeItem{Gained hands-on experience in \textbf{Python}, frontend/backend architecture, and software documentation practices.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
-2022 & Class 12th Some Board \hfill  (Grades) \\
+%-----------Projects-----------
+\section{\textbf{Projects}}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\underline{\textbf{Sports Event Management Platform}} \quad \href{https://github.com/Harshal-2004/Sports-Event-Platform}{\faGithub\ Source Code}}{Nov 2024}
+    {\textit{Flask, MongoDB, Razorpay API, JavaScript}}{}
+    \resumeItemListStart
+      \resumeItem{Built a full-stack web platform for \textbf{bidding-based sports event registrations} with secure payments via \textbf{Razorpay API}.}
+      \resumeItem{Used \textbf{MongoDB} to manage participants and event data with real-time updates.}
+      \resumeItem{Developed user-friendly \textbf{admin dashboards} to monitor registration status and manage teams.}
+    \resumeItemListEnd
 
-2021 & Class 10th Some Board \hfill  (Grades) \\
-\end{tabularx}
+  \resumeSubheading
+    {\underline{\textbf{Face Recognition Attendance System}} \quad \href{https://github.com/Harshal-2004/Face-Recognition-System-using-Real-Time-Database.git}{\faGithub\ Source Code}}{Jan 2025}
+    {\textit{Python, OpenCV, MongoDB}}{}
+    \resumeItemListStart
+      \resumeItem{Developed a \textbf{real-time face recognition system} using \textbf{OpenCV} to automate attendance tracking.}
+      \resumeItem{Integrated with \textbf{MongoDB} for cloud-based storage of logs and student records.}
+      \resumeItem{Achieved \textbf{98\% detection accuracy}, significantly improving reliability and efficiency.}
+    \resumeItemListEnd
 
-%----------------------------------------------------------------------------------------
-%	PUBLICATIONS
-%----------------------------------------------------------------------------------------
-\section{Publications}
-\begin{refsection}[citations.bib]
-\nocite{*}
-\printbibliography[heading=none]
-\end{refsection}
+  \resumeSubheading
+    {\underline{\textbf{Movie Recommendation System}} \quad \href{https://github.com/Harshal-2004/Movie_Recommendation_System.git}{\faGithub\ Source Code}}{Mar 2025}
+    {\textit{Flask, Scikit-learn, TMDB API, FuzzyWuzzy}}{}
+    \resumeItemListStart
+      \resumeItem{Built a \textbf{hybrid movie recommendation engine} using \textbf{content-based filtering} and fuzzy matching.}
+      \resumeItem{Integrated \textbf{TMDB API} to fetch real-time movie data and posters.}
+      \resumeItem{Designed a fully responsive UI using \textbf{HTML/CSS/JavaScript} for a seamless user experience.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
-%----------------------------------------------------------------------------------------
-%	SKILLS
-%----------------------------------------------------------------------------------------
-\section{Skills}
-\begin{tabularx}{\linewidth}{@{}l X@{}}
-Some Skills &  \normalsize{This, That, Some of this and that etc.}\\
-Some More Skills  &  \normalsize{Also some more of this, Some more that, And some of this and that etc.}\\  
-\end{tabularx}
+%-----------Skills-----------
+\section{\textbf{Technical Skills}}
+\resumeSubHeadingListStart
+  \resumeItem{\textbf{Languages}}{Python, Java, C++, JavaScript, SQL, HTML/CSS}
+  \resumeItem{\textbf{Web/Frameworks}}{Flask, Node.js, React, Django, REST APIs}
+  \resumeItem{\textbf{Databases/Storage}}{MongoDB, MySQL, Firebase}
+  \resumeItem{\textbf{AI/ML Tools}}{Scikit-Learn, NumPy, Pandas, OpenCV, NLTK, FuzzyWuzzy}
+  \resumeItem{\textbf{Agentic AI Tools}}{LangGraph, LangChain Agents, OpenAI GPT-4, Model Context Protocol (MCP), Vector Databases}
+  \resumeItem{\textbf{Tools}}{Git/GitHub, VS Code, AWS, Postman}
+\resumeSubHeadingListEnd
 
-\vfill
-\center{\footnotesize Last updated: \today}
+%-----------Leadership-----------
+\section{\textbf{Leadership \& Volunteering}}
+\resumeSubHeadingListStart
+  \resumeSubheading
+    {\underline{Sponsorship Head -- AlgoZenith Club}}{May 2024 -- Present}
+    {Fr. C. Rodrigues Institute of Technology, Vashi}{}
+    \resumeItemListStart
+      \resumeItem{Led a 4-member team to secure tech event sponsorships, increasing funding by \textbf{30\%}.}
+      \resumeItem{Built partnerships with industry leaders and managed communications with sponsors.}
+    \resumeItemListEnd
+\resumeSubHeadingListEnd
 
 \end{document}
